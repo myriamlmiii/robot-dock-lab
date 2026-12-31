@@ -37,3 +37,21 @@ jobs:
           mqtt_password: example-only
           EOF
           esphome config esphome/dock.yaml
+  loopback:
+    runs-on: ubuntu-latest
+    container: ros:jazzy-ros-base
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exercise ROS 2, ArUco and MQTT in one container
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          apt-get update -qq
+          apt-get install -y --no-install-recommends mosquitto python3-venv ros-jazzy-sensor-msgs
+          python3 -m venv --system-site-packages /tmp/dock-env
+          source /tmp/dock-env/bin/activate
+          python -m pip install 'numpy<2' 'opencv-python-headless>=4.8,<4.12' 'paho-mqtt>=2,<3'
+          python integration/loopback.py

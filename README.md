@@ -62,7 +62,7 @@ python -m pip install -r requirements-test.txt
 python -m unittest discover -s tests -v
 ```
 
-The camera test generates marker images in memory. The language test uses Hassil and Jinja. The [workflow](.github/workflows/checks.yml) also validates the ESPHome configuration with dummy credentials.
+The camera test generates marker images in memory. The language test uses Hassil and Jinja. The [workflow](.github/workflows/checks.yml) also validates the ESPHome configuration with dummy credentials. A separate [integration test](integration/loopback.py) drives the actual bridge in a ROS 2 Jazzy container with generated images, range messages and a local Mosquitto broker. It checks each status, contact timeout and recovery.
 
 This is a read-only prototype tested with synthetic inputs. A closed switch does not prove charging current. The 14 cm threshold is an example, and the dock marker must stay visible at contact. Validate geometry and sensor timing on your own rig before relying on the output.
 

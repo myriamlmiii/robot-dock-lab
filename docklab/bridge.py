@@ -55,7 +55,7 @@ def main():
                              qos_profile_sensor_data)
     node.create_timer(0.25, publish)
     try:
-        client.connect(os.environ.get("MQTT_HOST", "localhost"), 1883, 30)
+        client.connect(os.environ.get("MQTT_HOST", "localhost"), int(os.getenv("MQTT_PORT", "1883")), 30)
         client.loop_start()
         rclpy.spin(node)
     except KeyboardInterrupt:
