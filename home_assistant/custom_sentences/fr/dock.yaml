@@ -1,0 +1,8 @@
+language: fr
+intents:
+  DockStatusFr:
+    data:
+      - sentences:
+          - "le robot est-il sur sa base"
+          - "est-ce que le robot est sur sa base"
+          - "le robot est rentré à sa base"

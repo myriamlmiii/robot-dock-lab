@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 356" width="1040" height="356" role="img" aria-labelledby="title desc">
+  <title id="title">Robot Dock Lab synthetic replay</title>
+  <desc id="desc">Five readings over two seconds. Range falls to eight centimetres at contact. The switch stays closed as range jumps to 38 centimetres, so the status changes to conflict. A missing range then gives unknown.</desc>
+  <rect width="1040" height="356" rx="18" fill="#101e2c"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="34" y="46" font-size="23" font-weight="bold" fill="#f0f5fb">Did the robot really dock?</text>
+    <text x="1006" y="45" text-anchor="end" font-size="14" fill="#add0e3">SYNTHETIC REPLAY  /  2 SECONDS</text>
+    <path stroke="#395168" d="M34 68H1006M34 209H1006M34 248H1006M34 288H1006"/>
+    <rect x="686" y="75" width="151" height="207" rx="6" fill="#382e2a"/>
+    <g font-size="16" fill="#b8cada">
+      <text x="34" y="102">Time</text>
+      <text x="34" y="153">Range</text>
+      <text x="34" y="235">Marker 7</text>
+      <text x="34" y="274">Switch</text>
+      <text x="34" y="325">Status</text>
+    </g>
+    <path d="M175 181H1005" stroke="#6ba998" stroke-width="1.5" stroke-dasharray="4 6"/>
+    <text x="34" y="186" font-size="14" fill="#8dd6c3">14 cm limit</text>
+    <path d="M260 120L427 183L594 188L761 152" stroke-width="3" stroke="#7edacf" fill="none"/>
+    <g fill="#7edacf" stroke="#101e2c" stroke-width="2">
+      <circle cx="260" cy="120" r="6"/><circle cx="427" cy="183" r="6"/><circle cx="594" cy="188" r="6"/>
+      <circle cx="761" cy="152" r="6" fill="#ffb278"/>
+    </g>
+    <g text-anchor="middle" font-size="16" fill="#e6edf6">
+      <g transform="translate(260)">
+        <text y="102">0.0 s</text><text y="146">64 cm</text><text y="235">Absent</text><text y="274">Open</text>
+        <text y="325" font-weight="bold" fill="#c8dcf4">Undocked</text>
+      </g>
+      <g transform="translate(427)">
+        <text y="102">0.5 s</text><text y="162">12 cm</text><text y="235">Visible</text><text y="274">Open</text>
+        <text y="325" font-weight="bold" fill="#87c9ff">Nearby</text>
+      </g>
+      <g transform="translate(594)">
+        <text y="102">1.0 s</text><text y="167">8 cm</text><text y="235">Visible</text><text y="274">Closed</text>
+        <text y="325" font-weight="bold" fill="#6ee0bc">Docked</text>
+      </g>
+      <g transform="translate(761)">
+        <text y="102">1.5 s</text><text y="135" fill="#ffbd87">38 cm</text><text y="235">Visible</text><text y="274" fill="#ffbd87">Closed</text>
+        <text y="325" font-weight="bold" fill="#ffaf72">Conflict</text>
+      </g>
+      <g transform="translate(928)">
+        <text y="102">2.0 s</text><text y="153">Missing</text><text y="235">Visible</text><text y="274">Closed</text>
+        <text y="325" font-weight="bold" fill="#bdd0e6">Unknown</text>
+      </g>
+    </g>
+  </g>
+</svg>

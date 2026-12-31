@@ -1,0 +1,42 @@
+esphome:
+  name: dock-contact
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+mqtt:
+  broker: !secret mqtt_host
+  username: !secret mqtt_user
+  password: !secret mqtt_password
+  discovery: false
+
+binary_sensor:
+  - platform: gpio
+    id: dock_switch
+    internal: true
+    pin:
+      number: GPIO27
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_on: 200ms
+      - delayed_off: 100ms
+
+interval:
+  - interval: 500ms
+    then:
+      - if:
+          condition:
+            lambda: 'return id(dock_switch).has_state();'
+          then:
+            - mqtt.publish:
+                topic: docklab/contact
+                payload: !lambda 'return id(dock_switch).state ? "ON" : "OFF";'
+                qos: 0
+                retain: false

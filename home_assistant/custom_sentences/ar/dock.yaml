@@ -1,0 +1,8 @@
+language: ar
+intents:
+  DockStatusMa:
+    data:
+      - sentences:
+          - "واش الروبو فبلاصتو"
+          - "واش الروبو رجع للقاعدة"
+          - "فين وصل الروبو"

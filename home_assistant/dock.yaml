@@ -1,0 +1,33 @@
+mqtt:
+  sensor:
+    - name: Robot dock status
+      unique_id: robot_dock_lab_status
+      state_topic: docklab/status
+      expire_after: 3
+      icon: mdi:robot-vacuum
+
+intent_script:
+  DockStatusEn:
+    speech:
+      text: >-
+        {{ {'docked': 'The robot is at the dock.',
+            'nearby': 'The robot is near the dock, but the switch is open.',
+            'undocked': 'The robot is off the dock.',
+            'conflict': 'The switch and sensors disagree. Please check the dock.'
+          }.get(states('sensor.robot_dock_status'), 'Dock status is unavailable.') }}
+  DockStatusFr:
+    speech:
+      text: >-
+        {{ {'docked': 'Le robot est sur sa base.',
+            'nearby': 'Le robot est près de sa base, sans contact.',
+            'undocked': 'Le robot est hors de sa base.',
+            'conflict': 'Les capteurs se contredisent. Vérifiez la base.'
+          }.get(states('sensor.robot_dock_status'), 'État de la base indisponible.') }}
+  DockStatusMa:
+    speech:
+      text: >-
+        {{ {'docked': 'الروبو فبلاصتو.',
+            'nearby': 'الروبو قريب من القاعدة ولكن ما وصلش ليها.',
+            'undocked': 'الروبو ماشي فبلاصتو.',
+            'conflict': 'الحساسات ما متافقينش. شوف القاعدة عافاك.'
+          }.get(states('sensor.robot_dock_status'), 'دابا ما قدرتش نعرف واش الروبو فبلاصتو.') }}

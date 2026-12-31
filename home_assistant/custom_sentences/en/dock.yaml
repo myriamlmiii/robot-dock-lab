@@ -1,0 +1,8 @@
+language: en
+intents:
+  DockStatusEn:
+    data:
+      - sentences:
+          - "is the robot docked"
+          - "is the robot at the dock"
+          - "has the robot returned to its base"
